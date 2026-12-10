@@ -1,9 +1,62 @@
 import { Prisma, PrismaClient } from "@prisma/client";
+import {
+  isPerfDiagEnabled,
+  recordDbEngineEvent,
+  recordDbOpEnd,
+  recordDbOpStart,
+  recordDbPoolTimeout,
+  recordDbSqlQuery,
+} from "./perfDiag";
+
+function createPrismaClient(): PrismaClient {
+  if (!isPerfDiagEnabled()) {
+    return new PrismaClient();
+  }
+
+  const base = new PrismaClient({
+    log: [
+      { emit: "event", level: "query" },
+      { emit: "event", level: "warn" },
+      { emit: "event", level: "error" },
+    ],
+  });
+
+  base.$on("query", (e) => {
+    recordDbSqlQuery(e.query, e.duration);
+  });
+  base.$on("warn", (e) => {
+    recordDbEngineEvent("warn", e.message);
+  });
+  base.$on("error", (e) => {
+    recordDbEngineEvent("error", e.message);
+  });
+
+  return base.$extends({
+    query: {
+      $allModels: {
+        async $allOperations({ model, operation, args, query }) {
+          const startedAt = performance.now();
+          recordDbOpStart();
+          try {
+            return await query(args);
+          } catch (err) {
+            if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2024") {
+              recordDbPoolTimeout();
+            }
+            throw err;
+          } finally {
+            recordDbOpEnd(`${model}.${operation}`, performance.now() - startedAt);
+          }
+        },
+      },
+    },
+  }) as unknown as PrismaClient;
+}
 
 // Reuse one client across hot reloads in development.
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
 
-export const db = globalForPrisma.prisma ?? new PrismaClient();
+export const db = globalForPrisma.prisma ?? createPrismaClient();
 
 globalForPrisma.prisma = db;
 

@@ -1,6 +1,7 @@
 import "server-only";
 import { decryptSecret, encryptSecret, isEncryptedSecret } from "./crypto";
 import { db } from "./db";
+import { recordCacheEvent } from "./perfDiag";
 
 /** Editable in /admin/reglages. Amounts are in millimes (85.000 TND = 85000). */
 export type ShopSettings = {
@@ -35,6 +36,7 @@ const globalForSettings = globalThis as unknown as {
 const SETTINGS_TTL_MS = 60_000;
 
 export function invalidateShopSettingsCache() {
+  recordCacheEvent("shopSettings", "invalidate");
   globalForSettings.__shopSettingsCache = undefined;
   globalForSettings.__shopSettingsInFlight = undefined;
 }
@@ -67,10 +69,12 @@ export async function getShopSettings(): Promise<ShopSettings> {
   const now = Date.now();
   const cached = globalForSettings.__shopSettingsCache;
   if (cached && now < cached.expiresAt) {
+    recordCacheEvent("shopSettings", "hit");
     return { ...cached.value };
   }
 
   if (!globalForSettings.__shopSettingsInFlight) {
+    recordCacheEvent("shopSettings", "miss");
     globalForSettings.__shopSettingsInFlight = fetchShopSettingsFromDb()
       .then((value) => {
         globalForSettings.__shopSettingsCache = { value, expiresAt: Date.now() + SETTINGS_TTL_MS };
@@ -79,6 +83,8 @@ export async function getShopSettings(): Promise<ShopSettings> {
       .finally(() => {
         globalForSettings.__shopSettingsInFlight = undefined;
       });
+  } else {
+    recordCacheEvent("shopSettings", "coalesced");
   }
 
   const resolved = await globalForSettings.__shopSettingsInFlight;

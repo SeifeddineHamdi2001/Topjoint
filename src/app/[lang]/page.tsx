@@ -10,17 +10,6 @@ import { QuoteForm } from "@/components/site/QuoteForm";
 
 export const dynamic = "force-dynamic";
 
-const HERO_IMAGE = "/hero.jpg";
-
-// Category cards, in the same order as t.categoriesSection.items.
-const CATEGORY_CARDS = [
-  { cat: "culasse", image: "/products/p28.jpg", accent: false },
-  { cat: "chemise", image: "/products/p30.jpg", accent: false },
-  { cat: "chaudier", image: "/products/p35.jpg", accent: false },
-  { cat: "carter", image: "/products/p36.jpg", accent: false },
-  { cat: "marine", image: "/products/p41.jpg", accent: true },
-];
-
 const STAT_ICONS = ["inventory_2", "hardware", "timer", "local_shipping"];
 const WHY_ICONS = ["straighten", "all_inclusive", "support_agent", "groups"];
 const STEP_ICONS = ["file_upload", "calculate", "verified", "local_shipping"];
@@ -86,15 +75,16 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
     <div className="flex flex-col w-full">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(localBusinessJsonLd) }} />
       {/* HERO */}
-      <section className="relative w-full overflow-hidden bg-primary text-on-primary">
+      <section className="relative w-full overflow-hidden bg-primary text-on-primary border-b border-primary-container">
         <div
           className="absolute inset-0 opacity-15 pointer-events-none"
           style={{ backgroundImage: "radial-gradient(circle at 1px 1px, #b2c8e9 1px, transparent 0)", backgroundSize: "28px 28px" }}
         />
         <div className="absolute -top-32 end-0 w-96 h-96 rounded-full bg-secondary-container/10 blur-3xl pointer-events-none" />
-        <div className="max-w-7xl mx-auto px-4 md:px-6 py-14 md:py-24 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-7 flex flex-col gap-6">
+        <div className="absolute -bottom-36 start-1/3 w-80 h-80 rounded-full bg-primary-fixed-dim/5 blur-3xl pointer-events-none" />
+        <div className="max-w-7xl mx-auto px-4 md:px-6 py-12 md:py-16 lg:py-20 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-center">
+            <div className="lg:col-span-7 flex flex-col gap-5 md:gap-6">
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-tertiary-container/80 text-secondary-fixed font-label-code text-label-code uppercase w-fit">
                 <span className="w-2 h-2 rounded-full bg-secondary-container animate-pulse" />
                 {t.hero.badge}
@@ -104,7 +94,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
                 <span className="text-secondary-container">{t.hero.titleB}</span>
               </h1>
               <p className="font-body-lg text-body-lg text-on-primary-container max-w-2xl leading-relaxed">{t.hero.text}</p>
-              <div className="flex flex-wrap items-center gap-4 pt-2">
+              <div className="flex flex-wrap items-center gap-4 pt-1">
                 <Link
                   href={`${base}/produits`}
                   className="h-12 px-6 rounded-lg bg-secondary-container hover:bg-secondary-fixed text-primary font-label-metric text-label-metric uppercase tracking-wider font-bold inline-flex items-center justify-center gap-2 shadow-lg transition-colors"
@@ -120,7 +110,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
                   {t.hero.ctaQuote}
                 </a>
               </div>
-              <div className="flex flex-wrap items-center gap-2 pt-2">
+              <div className="flex flex-wrap items-center gap-2 pt-1">
                 {t.hero.pills.map((pill, i) => (
                   <span key={pill} className="contents">
                     {i > 0 && <span className="text-on-primary-container font-label-code text-label-code">•</span>}
@@ -129,74 +119,51 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
                 ))}
               </div>
             </div>
-            <div className="lg:col-span-5 relative">
-              <div className="relative rounded-xl overflow-hidden bg-primary-container shadow-2xl">
-                <img src={HERO_IMAGE} alt="" fetchPriority="high" decoding="async" className="w-full h-80 object-cover opacity-90 hover:scale-105 transition-transform duration-700" />
-                <div className="absolute inset-0 bg-gradient-to-t from-primary via-transparent to-transparent" />
-                <div className="absolute bottom-4 inset-x-4 bg-tertiary/80 backdrop-blur-md p-4 rounded-lg flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <Icon name="precision_manufacturing" className="text-secondary-container text-3xl" />
-                    <div>
-                      <div className="font-headline-sm text-headline-sm text-on-primary font-bold">{t.hero.cardTitle}</div>
-                      <div className="font-label-code text-label-code text-on-primary-container">{t.hero.cardText}</div>
+            <div className="lg:col-span-5">
+              <div className="rounded-xl overflow-hidden bg-tertiary/90 border border-primary-fixed-dim/20 shadow-2xl">
+                <div className="p-5 bg-primary-container/80 border-b border-primary-fixed-dim/15 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-11 h-11 rounded-lg bg-secondary-container/15 border border-secondary-container/30 flex items-center justify-center shrink-0">
+                      <Icon name="precision_manufacturing" className="text-secondary-container text-[26px]" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="font-headline-sm text-headline-sm text-on-primary font-bold leading-snug">{t.hero.cardTitle}</div>
+                      <div className="font-label-code text-label-code text-on-primary-container mt-0.5">{t.hero.cardText}</div>
                     </div>
                   </div>
-                  <span className="px-2.5 py-1 rounded bg-secondary-container text-primary font-label-code text-label-code font-bold uppercase whitespace-nowrap">ISO 9001</span>
+                  <span className="px-2.5 py-1 rounded bg-secondary-container text-primary font-label-code text-label-code font-bold uppercase whitespace-nowrap shrink-0">
+                    ISO 9001
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 gap-px bg-primary-fixed-dim/15">
+                  {t.stats.map((stat, i) => (
+                    <div key={stat.label} className="bg-tertiary p-4 sm:p-5 flex flex-col gap-3">
+                      <div className="w-9 h-9 rounded-lg bg-tertiary-container flex items-center justify-center text-secondary-container">
+                        <Icon name={STAT_ICONS[i]} className="text-[20px]" />
+                      </div>
+                      <div>
+                        <div className="font-headline-sm text-headline-sm text-on-primary font-bold leading-snug">{stat.value}</div>
+                        <div className="font-label-code text-label-code text-on-primary-container mt-1 leading-relaxed">{stat.label}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div className="px-5 py-3.5 bg-primary-container/50 border-t border-primary-fixed-dim/15 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 font-label-code text-label-code">
+                  <span className="inline-flex items-center gap-1.5 text-on-primary-container">
+                    <Icon name="schedule" className="text-[15px] text-secondary-container" />
+                    {t.topbar.hours}
+                  </span>
+                  <a
+                    href={`tel:${site.phone.replace(/\s/g, "")}`}
+                    dir="ltr"
+                    className="inline-flex items-center gap-1.5 text-secondary-fixed hover:text-secondary-container font-bold transition-colors"
+                  >
+                    <Icon name="call" className="text-[15px] text-secondary-container" />
+                    {site.phone}
+                  </a>
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-        <div className="w-full bg-tertiary py-5 relative z-10">
-          <div className="max-w-7xl mx-auto px-4 md:px-6 grid grid-cols-2 lg:grid-cols-4 gap-6">
-            {t.stats.map((stat, i) => (
-              <div key={stat.label} className="flex items-center gap-3">
-                <Icon name={STAT_ICONS[i]} className="text-secondary-container text-2xl" />
-                <div>
-                  <div className="font-headline-sm text-headline-sm text-on-primary font-bold leading-none">{stat.value}</div>
-                  <div className="font-label-code text-label-code text-on-primary-container mt-1">{stat.label}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CATEGORIES */}
-      <section className="w-full py-20 bg-surface-container-low">
-        <div className="max-w-7xl mx-auto px-4 md:px-6">
-          <SectionHeading {...t.categoriesSection} />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 lg:gap-5">
-            {CATEGORY_CARDS.map((card, i) => {
-              const item = t.categoriesSection.items[i];
-              return (
-                <div key={card.cat} className="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between group">
-                  <div className="relative h-44 overflow-hidden bg-surface-container">
-                    <img src={card.image} alt={item.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                    <span
-                      className={`absolute top-3 start-3 px-2 py-0.5 rounded font-label-code text-label-code font-bold uppercase ${card.accent ? "bg-secondary text-on-secondary" : "bg-primary text-on-primary"}`}
-                    >
-                      {item.tag}
-                    </span>
-                  </div>
-                  <div className="p-5 flex-1 flex flex-col justify-between">
-                    <div>
-                      <h3 className="font-headline-sm text-headline-sm text-primary font-bold mb-2">{item.title}</h3>
-                      <p className="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">{item.text}</p>
-                    </div>
-                    <div className="pt-6">
-                      <Link
-                        href={`${base}/produits?cat=${card.cat}`}
-                        className="w-full h-10 rounded-lg bg-surface-container hover:bg-surface-container-high text-primary font-label-metric text-label-metric font-bold uppercase inline-flex items-center justify-between px-4 transition-colors"
-                      >
-                        {card.accent ? t.categoriesSection.discover : t.categoriesSection.see}
-                        <Icon name="arrow_forward" className="text-[18px]" flip />
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
           </div>
         </div>
       </section>

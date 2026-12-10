@@ -43,40 +43,6 @@ export const fr = {
     { value: "< 24h ouvrées", label: "Devis d'usinage express" },
     { value: "Toute la Tunisie", label: "Expédition express sécurisée" },
   ],
-  categoriesSection: {
-    eyebrow: "Gamme standard & spécifique",
-    title: "Nos catégories de produits",
-    text: "Des solutions d'étanchéité adaptées à chaque contrainte mécanique, thermique et chimique des moteurs et circuits fluides.",
-    see: "Voir les produits",
-    discover: "Découvrir",
-    items: [
-      {
-        tag: "Moteurs",
-        title: "Joints de culasse",
-        text: "Joints métalloplastiques et multicouches pour moteurs automobiles, engins et groupes électrogènes.",
-      },
-      {
-        tag: "Moteurs",
-        title: "Joints de chemise",
-        text: "Joints d'embase et de chemise pour la réparation et la réfection complète des moteurs.",
-      },
-      {
-        tag: "Chauffage",
-        title: "Joints chaudier",
-        text: "Joints pour chaudières, échangeurs et circuits de chauffage, résistants à la chaleur.",
-      },
-      {
-        tag: "Moteurs",
-        title: "Joints de carter",
-        text: "Joints de carter, couvercles et carters moteur pour une étanchéité durable à l'huile.",
-      },
-      {
-        tag: "Marine",
-        title: "Joints marine",
-        text: "Joints pour moteurs marins et embarcations, résistants à l'eau de mer et à la corrosion.",
-      },
-    ],
-  },
   featured: {
     eyebrow: "Expédition sous 24h • Tunisie",
     title: "Nos produits disponibles en stock",
