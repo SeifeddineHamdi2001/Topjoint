@@ -10,7 +10,6 @@ import { QuoteForm } from "@/components/site/QuoteForm";
 
 export const dynamic = "force-dynamic";
 
-const STAT_ICONS = ["inventory_2", "hardware", "timer", "local_shipping"];
 const WHY_ICONS = ["straighten", "all_inclusive", "support_agent", "groups"];
 const STEP_ICONS = ["file_upload", "calculate", "verified", "local_shipping"];
 
@@ -80,90 +79,40 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
           className="absolute inset-0 opacity-15 pointer-events-none"
           style={{ backgroundImage: "radial-gradient(circle at 1px 1px, #b2c8e9 1px, transparent 0)", backgroundSize: "28px 28px" }}
         />
-        <div className="absolute -top-32 end-0 w-96 h-96 rounded-full bg-secondary-container/10 blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-36 start-1/3 w-80 h-80 rounded-full bg-primary-fixed-dim/5 blur-3xl pointer-events-none" />
-        <div className="max-w-7xl mx-auto px-4 md:px-6 py-12 md:py-16 lg:py-20 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-center">
-            <div className="lg:col-span-7 flex flex-col gap-5 md:gap-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-tertiary-container/80 text-secondary-fixed font-label-code text-label-code uppercase w-fit">
-                <span className="w-2 h-2 rounded-full bg-secondary-container animate-pulse" />
-                {t.hero.badge}
-              </div>
-              <h1 className="font-display-mobile text-display-mobile md:font-display md:text-display text-on-primary tracking-tight font-extrabold uppercase">
-                {t.hero.titleA}
-                <span className="text-secondary-container">{t.hero.titleB}</span>
-              </h1>
-              <p className="font-body-lg text-body-lg text-on-primary-container max-w-2xl leading-relaxed">{t.hero.text}</p>
-              <div className="flex flex-wrap items-center gap-4 pt-1">
-                <Link
-                  href={`${base}/produits`}
-                  className="h-12 px-6 rounded-lg bg-secondary-container hover:bg-secondary-fixed text-primary font-label-metric text-label-metric uppercase tracking-wider font-bold inline-flex items-center justify-center gap-2 shadow-lg transition-colors"
-                >
-                  <Icon name="shopping_bag" className="text-[20px]" />
-                  {t.hero.ctaProducts}
-                </Link>
-                <a
-                  href="#contact-devis"
-                  className="h-12 px-6 rounded-lg bg-surface-container-lowest hover:bg-surface-container-low text-primary font-label-metric text-label-metric uppercase tracking-wider font-bold inline-flex items-center justify-center gap-2 shadow-md transition-colors"
-                >
-                  <Icon name="architecture" className="text-[20px]" />
-                  {t.hero.ctaQuote}
-                </a>
-              </div>
-              <div className="flex flex-wrap items-center gap-2 pt-1">
-                {t.hero.pills.map((pill, i) => (
-                  <span key={pill} className="contents">
-                    {i > 0 && <span className="text-on-primary-container font-label-code text-label-code">•</span>}
-                    <span className="px-3 py-1 rounded bg-tertiary-container text-on-tertiary font-label-code text-label-code font-medium">{pill}</span>
-                  </span>
-                ))}
-              </div>
-            </div>
-            <div className="lg:col-span-5">
-              <div className="rounded-xl overflow-hidden bg-tertiary/90 border border-primary-fixed-dim/20 shadow-2xl">
-                <div className="p-5 bg-primary-container/80 border-b border-primary-fixed-dim/15 flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-11 h-11 rounded-lg bg-secondary-container/15 border border-secondary-container/30 flex items-center justify-center shrink-0">
-                      <Icon name="precision_manufacturing" className="text-secondary-container text-[26px]" />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="font-headline-sm text-headline-sm text-on-primary font-bold leading-snug">{t.hero.cardTitle}</div>
-                      <div className="font-label-code text-label-code text-on-primary-container mt-0.5">{t.hero.cardText}</div>
-                    </div>
-                  </div>
-                  <span className="px-2.5 py-1 rounded bg-secondary-container text-primary font-label-code text-label-code font-bold uppercase whitespace-nowrap shrink-0">
-                    ISO 9001
-                  </span>
-                </div>
-                <div className="grid grid-cols-2 gap-px bg-primary-fixed-dim/15">
-                  {t.stats.map((stat, i) => (
-                    <div key={stat.label} className="bg-tertiary p-4 sm:p-5 flex flex-col gap-3">
-                      <div className="w-9 h-9 rounded-lg bg-tertiary-container flex items-center justify-center text-secondary-container">
-                        <Icon name={STAT_ICONS[i]} className="text-[20px]" />
-                      </div>
-                      <div>
-                        <div className="font-headline-sm text-headline-sm text-on-primary font-bold leading-snug">{stat.value}</div>
-                        <div className="font-label-code text-label-code text-on-primary-container mt-1 leading-relaxed">{stat.label}</div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                <div className="px-5 py-3.5 bg-primary-container/50 border-t border-primary-fixed-dim/15 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 font-label-code text-label-code">
-                  <span className="inline-flex items-center gap-1.5 text-on-primary-container">
-                    <Icon name="schedule" className="text-[15px] text-secondary-container" />
-                    {t.topbar.hours}
-                  </span>
-                  <a
-                    href={`tel:${site.phone.replace(/\s/g, "")}`}
-                    dir="ltr"
-                    className="inline-flex items-center gap-1.5 text-secondary-fixed hover:text-secondary-container font-bold transition-colors"
-                  >
-                    <Icon name="call" className="text-[15px] text-secondary-container" />
-                    {site.phone}
-                  </a>
-                </div>
-              </div>
-            </div>
+        <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[32rem] h-80 rounded-full bg-secondary-container/10 blur-3xl pointer-events-none" />
+        <div className="max-w-4xl mx-auto px-4 md:px-6 py-14 md:py-20 relative z-10 flex flex-col items-center text-center gap-6">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-tertiary-container/80 text-secondary-fixed font-label-code text-label-code uppercase">
+            <span className="w-2 h-2 rounded-full bg-secondary-container animate-pulse" />
+            {t.hero.badge}
+          </div>
+          <h1 className="font-display-mobile text-display-mobile md:font-display md:text-display text-on-primary tracking-tight font-extrabold uppercase">
+            {t.hero.titleA}
+            <span className="text-secondary-container">{t.hero.titleB}</span>
+          </h1>
+          <p className="font-body-lg text-body-lg text-on-primary-container max-w-2xl leading-relaxed">{t.hero.text}</p>
+          <div className="flex flex-wrap items-center justify-center gap-4 pt-1">
+            <Link
+              href={`${base}/produits`}
+              className="h-12 px-6 rounded-lg bg-secondary-container hover:bg-secondary-fixed text-primary font-label-metric text-label-metric uppercase tracking-wider font-bold inline-flex items-center justify-center gap-2 shadow-lg transition-colors"
+            >
+              <Icon name="shopping_bag" className="text-[20px]" />
+              {t.hero.ctaProducts}
+            </Link>
+            <a
+              href="#contact-devis"
+              className="h-12 px-6 rounded-lg bg-surface-container-lowest hover:bg-surface-container-low text-primary font-label-metric text-label-metric uppercase tracking-wider font-bold inline-flex items-center justify-center gap-2 shadow-md transition-colors"
+            >
+              <Icon name="architecture" className="text-[20px]" />
+              {t.hero.ctaQuote}
+            </a>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+            {t.hero.pills.map((pill, i) => (
+              <span key={pill} className="contents">
+                {i > 0 && <span className="text-on-primary-container font-label-code text-label-code">•</span>}
+                <span className="px-3 py-1 rounded bg-tertiary-container text-on-tertiary font-label-code text-label-code font-medium">{pill}</span>
+              </span>
+            ))}
           </div>
         </div>
       </section>
